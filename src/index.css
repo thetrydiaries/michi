@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-display: "Playfair Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+
+  /* Colours — core */
+  --color-parchment: #FAF6EE;
+  --color-parchment-dark: #F0E9D8;
+  --color-ink: #1C1C1A;
+  --color-ink-mid: #4A4A46;
+  --color-ink-light: #8A8A84;
+  --color-forest: #2C4A3E;
+  --color-forest-light: #E3EDE9;
+  --color-ochre: #C4883A;
+  --color-ochre-light: #F5ECD9;
+  --color-white: #FFFFFF;
+
+  /* Colours — buckets */
+  --color-bucket-save-bg: #E3EDE9;
+  --color-bucket-save-text: #1A3D30;
+  --color-bucket-think-bg: #EDE8F5;
+  --color-bucket-think-text: #3A2D60;
+  --color-bucket-make-bg: #F5ECD9;
+  --color-bucket-make-text: #5C3A0A;
+  --color-bucket-do-bg: #F5E8E3;
+  --color-bucket-do-text: #5C2018;
+
+  /* Colours — highlights */
+  --color-highlight-ochre: #FFE5B4;
+  --color-highlight-green: #D4F1D4;
+  --color-highlight-purple: #E8D4F1;
+}
+
+/* Base resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #FAF6EE;
+  font-family: "DM Sans", sans-serif;
+  color: #1C1C1A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Centre the app and constrain to 430px on larger screens */
+#root {
+  display: flex;
+  justify-content: center;
+}
+
+@keyframes michi-pulse {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(1.9); opacity: 0;   }
+}
+
+.app-container {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100%;
+  position: relative;
+  background-color: #FAF6EE;
+}
