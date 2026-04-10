@@ -8,7 +8,16 @@ const AddSheet = lazy(() => import('./Add/AddSheet'))
 const DetailView = lazy(() => import('./Detail/DetailView'))
 
 export default function App() {
-  const { session, loading } = useAuth()
+  // ============ TEST MODE (DELETE BEFORE PRODUCTION) ============
+  const TEST_MODE = false
+  // ============ END TEST MODE ============
+
+  const { session: realSession, loading: realLoading } = useAuth()
+  
+  // Use test session if TEST_MODE is on, otherwise use real auth
+  const session = TEST_MODE ? { user: { id: 'test-123', email: 'test@example.com' } } : realSession
+  const loading = TEST_MODE ? false : realLoading
+  
   const [addOpen, setAddOpen] = useState(false)
 
   if (loading) {

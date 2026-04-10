@@ -59,14 +59,14 @@ export default function DetailView() {
     localStorage.setItem(TIP_KEY, '1')
   }
 
+  const segments = useMemo(
+    () => applyHighlights(item?.fullContent ?? item?.summary ?? '', highlights),
+    [item?.fullContent, item?.summary, highlights],
+  )
+  const hasImage = Boolean(item?.imageUrl)
+
   if (isLoading) return <div style={loadingStyle}>Loading…</div>
   if (isError || !item) return <div style={loadingStyle}>Item not found.</div>
-
-  const segments = useMemo(
-    () => applyHighlights(item.fullContent ?? item.summary ?? '', highlights),
-    [item.fullContent, item.summary, highlights],
-  )
-  const hasImage = Boolean(item.imageUrl)
 
   return (
     <div style={{ minHeight: '100dvh', backgroundColor: '#FAF6EE', paddingBottom: 100 }}>
